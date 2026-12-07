@@ -22,6 +22,20 @@ const config: NextConfig = {
       { protocol: "https", hostname: "*.r2.dev", pathname: "/**" },
     ],
   },
+  async redirects() {
+    return [
+      // Permanent consolidation for /en/* (default locale is unprefixed; avoids next-intl 307s).
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+      // GSC Not found (404) legacy/template URLs with search impressions or referrers.
+      { source: "/stories/home-extension", destination: "/stories", permanent: true },
+      { source: "/de/stories/home-extension", destination: "/de/stories", permanent: true },
+      { source: "/terms", destination: "/impressum", permanent: true },
+      { source: "/de/terms", destination: "/de/impressum", permanent: true },
+      { source: "/privacy", destination: "/datenschutz", permanent: true },
+      { source: "/de/privacy", destination: "/de/datenschutz", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

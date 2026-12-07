@@ -32,28 +32,49 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
 
   const payload = await getPayload();
   const data = await payload.findGlobal({ slug: "impressum", locale });
+  const isDe = locale === "de";
+
+  const labels = isDe
+    ? {
+        heading: "Impressum",
+        empty: "Inhalte werden im Admin unter Globals → Impressum gepflegt.",
+        provider: "Anbieter",
+        address: "Anschrift",
+        contact: "Kontakt",
+        vatId: "USt-IdNr.",
+        responsible: "Verantwortlich i.S.d. § 18 Abs. 2 MStV",
+        notes: "Hinweise",
+      }
+    : {
+        heading: "Legal Notice",
+        empty: "Legal notice details are managed in the Admin under Globals → Impressum.",
+        provider: "Provider",
+        address: "Address",
+        contact: "Contact",
+        vatId: "VAT ID",
+        responsible: "Responsible for content (§ 18 (2) MStV)",
+        notes: "Notes",
+      };
 
   if (!data.legalName) {
     return (
       <main className="mx-auto max-w-2xl px-6 py-16">
-        <h1 className="font-display text-5xl tracking-tight">Impressum</h1>
-        <p className="text-ink-muted mt-8 text-sm">
-          Inhalte werden im Admin unter Globals → Impressum gepflegt.
-        </p>
+        <h1 className="font-display text-5xl tracking-tight">{labels.heading}</h1>
+        <p className="text-ink-muted mt-8 text-sm">{labels.empty}</p>
       </main>
     );
   }
 
   return (
     <main className="mx-auto max-w-2xl px-6 py-16">
-      <h1 className="font-display text-5xl tracking-tight">Impressum</h1>
+      <h1 className="font-display text-5xl tracking-tight">{labels.heading}</h1>
       <dl className="mt-10 space-y-6 text-sm leading-relaxed">
         <div>
-          <dt className="text-ink-muted">Anbieter</dt>
+          <dt className="text-ink-muted">{labels.provider}</dt>
           <dd>{data.legalName}</dd>
         </div>
         <div>
-          <dt className="text-ink-muted">Anschrift</dt>
+          <dt className="text-ink-muted">{labels.address}</dt>
           <dd>
             {data.addressLine1}
             {data.addressLine2 ? (
@@ -69,7 +90,7 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
           </dd>
         </div>
         <div>
-          <dt className="text-ink-muted">Kontakt</dt>
+          <dt className="text-ink-muted">{labels.contact}</dt>
           <dd>
             <a href={`mailto:${data.email}`} className="hover:text-accent transition-colors">
               {data.email}
@@ -84,19 +105,19 @@ export default async function ImpressumPage({ params }: { params: Promise<{ loca
         </div>
         {data.ustIdNr ? (
           <div>
-            <dt className="text-ink-muted">USt-IdNr.</dt>
+            <dt className="text-ink-muted">{labels.vatId}</dt>
             <dd>{data.ustIdNr}</dd>
           </div>
         ) : null}
         {data.responsibleForContent ? (
           <div>
-            <dt className="text-ink-muted">Verantwortlich i.S.d. § 18 Abs. 2 MStV</dt>
+            <dt className="text-ink-muted">{labels.responsible}</dt>
             <dd>{data.responsibleForContent}</dd>
           </div>
         ) : null}
         {data.additionalNotes ? (
           <div>
-            <dt className="text-ink-muted">Hinweise</dt>
+            <dt className="text-ink-muted">{labels.notes}</dt>
             <dd className="whitespace-pre-wrap">{data.additionalNotes}</dd>
           </div>
         ) : null}

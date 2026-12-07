@@ -36,18 +36,21 @@ export default async function DatenschutzPage({ params }: { params: Promise<{ lo
 
   const dateLocale = locale === "de" ? "de-DE" : "en-GB";
   const updatedLabel = locale === "de" ? "Stand" : "Last updated";
+  const defaultTitle = locale === "de" ? "Datenschutz" : "Privacy Policy";
+  const emptyNotice =
+    locale === "de"
+      ? "Inhalte werden im Admin unter Globals → Datenschutzerklärung gepflegt."
+      : "Privacy policy details are managed in the Admin under Globals → Privacy Policy.";
 
   return (
     <main className="mx-auto max-w-2xl px-6 py-16">
-      <h1 className="font-display text-5xl tracking-tight">{data.title ?? "Datenschutz"}</h1>
+      <h1 className="font-display text-5xl tracking-tight">{data.title ?? defaultTitle}</h1>
       {data.intro ? (
         <div className="prose prose-invert mt-8 max-w-none">
           <RichText data={data.intro as never} />
         </div>
       ) : (
-        <p className="text-ink-muted mt-8 text-sm">
-          Inhalte werden im Admin unter Globals → Datenschutzerklärung gepflegt.
-        </p>
+        <p className="text-ink-muted mt-8 text-sm">{emptyNotice}</p>
       )}
       {data.body ? (
         <div className="prose prose-invert mt-8 max-w-none">
