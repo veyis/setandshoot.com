@@ -11,8 +11,8 @@ allowBuilds:
   unrs-resolver: true
 minimumReleaseAgeExclude:
   - "@types/node@26.2.0"
-  - "@aws-sdk/client-s3@3.1106.0 || 3.1111.0"
-  - "@aws-sdk/s3-request-presigner@3.1106.0 || 3.1111.0"
+  - "@aws-sdk/client-s3@3.1106.0 || 3.1111.0 || 3.1189.0"
+  - "@aws-sdk/s3-request-presigner@3.1106.0 || 3.1111.0 || 3.1189.0"
   - eslint@10.8.1
   - "@aws-sdk/checksums@3.1000.28"
   - "@aws-sdk/core@3.977.8"
@@ -24,7 +24,7 @@ minimumReleaseAgeExclude:
   - "@aws-sdk/credential-provider-process@3.972.69"
   - "@aws-sdk/credential-provider-sso@3.973.13"
   - "@aws-sdk/credential-provider-web-identity@3.972.75"
-  - "@aws-sdk/middleware-sdk-s3@3.972.74"
+  - "@aws-sdk/middleware-sdk-s3@3.972.74 || 3.972.95"
   - "@aws-sdk/nested-clients@3.997.43"
   - "@aws-sdk/signature-v4-multi-region@3.996.45"
   - "@aws-sdk/token-providers@3.1111.0"
@@ -46,3 +46,34 @@ minimumReleaseAgeExclude:
   - next@16.3.1 || 16.4.1
   - react-dom@19.3.1
   - react@19.3.1
+  - "@payloadcms/db-postgres@3.96.0"
+  - "@payloadcms/drizzle@3.96.0"
+  - "@payloadcms/email-resend@3.96.0"
+  - "@payloadcms/graphql@3.96.0"
+  - "@payloadcms/next@3.96.0"
+  - "@payloadcms/plugin-cloud-storage@3.96.0"
+  - "@payloadcms/richtext-lexical@3.96.0"
+  - "@payloadcms/storage-s3@3.96.0"
+  - "@payloadcms/translations@3.96.0"
+  - "@payloadcms/ui@3.96.0"
+  - "@playwright/test@1.66.0"
+  - payload@3.96.0
+  - playwright-core@1.66.0
+  - playwright@1.66.0
+  - postcss@8.5.35
+  - "@sentry/browser-utils@11.27.0"
+  - "@sentry/browser@11.27.0"
+  - "@sentry/bundler-plugins@11.27.0"
+  - "@sentry/cloudflare@11.27.0"
+  - "@sentry/core@11.27.0"
+  - "@sentry/feedback@11.27.0"
+  - "@sentry/nextjs@11.27.0"
+  - "@sentry/node@11.27.0"
+  - "@sentry/opentelemetry@11.27.0"
+  - "@sentry/react@11.27.0"
+  - "@sentry/replay-canvas@11.27.0"
+  - "@sentry/replay@11.27.0"
+  - "@sentry/server-runtime-injection@11.27.0"
+  - "@sentry/server-utils@11.27.0"
+  - "@sentry/vercel-edge@11.27.0"
+  - jsdom@31.2.0
