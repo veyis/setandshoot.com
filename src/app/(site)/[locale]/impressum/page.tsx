@@ -18,9 +18,10 @@ export async function generateMetadata({
   const safeLocale = isLocale(locale) ? locale : defaultLocale;
   return {
     title: safeLocale === "de" ? "Impressum" : "Legal Notice",
-    description: safeLocale === "de"
-      ? "Impressum und Anbieterinformationen von Belin Akguel."
-      : "Legal notice and provider information for Belin Akguel.",
+    description:
+      safeLocale === "de"
+        ? "Impressum und Anbieterinformationen von Belin Akguel."
+        : "Legal notice and provider information for Belin Akguel.",
     alternates: localeAlternates("/impressum", safeLocale),
   };
 }

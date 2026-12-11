@@ -55,7 +55,7 @@ export function HeroStickyCTA({ primaryLabel, primaryHref, secondaryLabel, secon
     >
       <Link
         href={primaryHref as any}
-        className="hero-cta-primary bg-[var(--accent-signal)] text-canvas hover:opacity-90 px-4 py-3 text-center font-mono text-[10px] tracking-[0.2em] uppercase transition-opacity"
+        className="hero-cta-primary text-canvas bg-[var(--accent-signal)] px-4 py-3 text-center font-mono text-[10px] tracking-[0.2em] uppercase transition-opacity hover:opacity-90"
       >
         {primaryLabel}
       </Link>

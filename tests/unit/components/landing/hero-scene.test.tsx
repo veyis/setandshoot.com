@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { HeroScene } from "@/components/landing/hero";
 import { getHeroPhotos } from "@/lib/landing/photos";
 
@@ -46,21 +46,38 @@ const baseProps = {
 };
 
 describe("HeroScene", () => {
-  it("renders all 8 generated hero photos in the stack", () => {
+  it("mounts LCP photo first, then all 8 generated hero photos after idle", () => {
     expect(photos).toHaveLength(8);
-    const { container } = render(<HeroScene {...baseProps} photos={photos} />);
-    const slides = container.querySelectorAll(".hero-photo[data-photo-id]");
-    expect(slides).toHaveLength(8);
-    for (const photo of photos) {
-      expect(container.querySelector(`[data-photo-id="${photo.id}"]`)).not.toBeNull();
-      expect(screen.getByAltText(photo.alt)).toBeInTheDocument();
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<HeroScene {...baseProps} photos={photos} />);
+      expect(container.querySelectorAll(".hero-photo[data-photo-id]")).toHaveLength(1);
+      act(() => {
+        vi.advanceTimersByTime(2500);
+      });
+      const slides = container.querySelectorAll(".hero-photo[data-photo-id]");
+      expect(slides).toHaveLength(8);
+      for (const photo of photos) {
+        expect(container.querySelector(`[data-photo-id="${photo.id}"]`)).not.toBeNull();
+        expect(screen.getByAltText(photo.alt)).toBeInTheDocument();
+      }
+    } finally {
+      vi.useRealTimers();
     }
   });
 
-  it("renders every photo (all stacked, only one visually active at a time)", () => {
-    render(<HeroScene {...baseProps} photos={photos} />);
-    expect(screen.getByAltText(photos[0]!.alt)).toBeInTheDocument();
-    expect(screen.getByAltText(photos[7]!.alt)).toBeInTheDocument();
+  it("renders every photo once secondary slides mount (only one visually active at a time)", () => {
+    vi.useFakeTimers();
+    try {
+      render(<HeroScene {...baseProps} photos={photos} />);
+      expect(screen.getByAltText(photos[0]!.alt)).toBeInTheDocument();
+      act(() => {
+        vi.advanceTimersByTime(2500);
+      });
+      expect(screen.getByAltText(photos[7]!.alt)).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("marks the first photo as active on mount", () => {
@@ -102,20 +119,37 @@ describe("HeroScene", () => {
   });
 
   it("marks the active photo via data-active='true' and others 'false'", () => {
-    const { container } = render(<HeroScene {...baseProps} photos={photos} />);
-    const stack = container.querySelectorAll(".hero-photo");
-    expect(stack.length).toBe(photos.length);
-    expect(stack[0]!.getAttribute("data-active")).toBe("true");
-    for (let i = 1; i < stack.length; i++) {
-      expect(stack[i]!.getAttribute("data-active")).toBe("false");
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<HeroScene {...baseProps} photos={photos} />);
+      act(() => {
+        vi.advanceTimersByTime(2500);
+      });
+      const stack = container.querySelectorAll(".hero-photo");
+      expect(stack.length).toBe(photos.length);
+      expect(stack[0]!.getAttribute("data-active")).toBe("true");
+      for (let i = 1; i < stack.length; i++) {
+        expect(stack[i]!.getAttribute("data-active")).toBe("false");
+      }
+    } finally {
+      vi.useRealTimers();
     }
   });
 
   it("emits a data-variant in 1..4 cycling across photos for Ken Burns trajectory", () => {
-    const { container } = render(<HeroScene {...baseProps} photos={photos} />);
-    const stack = container.querySelectorAll(".hero-photo");
-    for (let i = 0; i < stack.length; i++) {
-      expect(stack[i]!.getAttribute("data-variant")).toBe(String((i % 4) + 1));
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<HeroScene {...baseProps} photos={photos} />);
+      act(() => {
+        vi.advanceTimersByTime(2500);
+      });
+      const stack = container.querySelectorAll(".hero-photo");
+      expect(stack.length).toBe(photos.length);
+      for (let i = 0; i < stack.length; i++) {
+        expect(stack[i]!.getAttribute("data-variant")).toBe(String((i % 4) + 1));
+      }
+    } finally {
+      vi.useRealTimers();
     }
   });
 

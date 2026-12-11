@@ -10,3 +10,5 @@ src/app/(payload)/admin/importMap.js
 
 # Vendored from tier1/pxlpeak.com (canonical copy); keep byte-identical, do not reformat.
 scripts/checks/verify-design-tokens.mjs
+# Vendored third-party agent skills & manifest; keep upstream formatting intact.
+.agents/

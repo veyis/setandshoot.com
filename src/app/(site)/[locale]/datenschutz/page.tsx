@@ -19,9 +19,10 @@ export async function generateMetadata({
   const safeLocale = isLocale(locale) ? locale : defaultLocale;
   return {
     title: safeLocale === "de" ? "Datenschutz" : "Privacy Policy",
-    description: safeLocale === "de"
-      ? "Datenschutzerklärung der Fotografie-Website von Belin Akguel."
-      : "Privacy policy for Belin Akguel’s photography website.",
+    description:
+      safeLocale === "de"
+        ? "Datenschutzerklärung der Fotografie-Website von Belin Akguel."
+        : "Privacy policy for Belin Akguel’s photography website.",
     alternates: localeAlternates("/datenschutz", safeLocale),
   };
 }

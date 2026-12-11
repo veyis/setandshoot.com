@@ -9,7 +9,7 @@ Warnings and info are expected; they need judgment, not a reflex fix.
 
 What it enforces, each traceable to a Google primary source:
 
-- **No `keywords` in route metadata** — *"Google Search doesn't use the keywords meta tag."*
+- **No `keywords` in route metadata** — _"Google Search doesn't use the keywords meta tag."_
   Note it is also a valid schema.org property on Article/CreativeWork; that one is fine.
 - **No `HowTo` schema** — retired Sept 2023, nothing consumes it.
 - **Keep `FAQPage`** — retired as a Google rich result (7 May 2026) but unpenalized, still

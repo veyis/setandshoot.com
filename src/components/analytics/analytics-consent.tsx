@@ -51,7 +51,7 @@ export function PrivacySettingsButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-      className="text-ink-muted hover:text-ink focus-visible:outline-[var(--accent-signal)] w-fit cursor-pointer text-left font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+      className="text-ink-muted hover:text-ink w-fit cursor-pointer text-left font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-signal)]"
     >
       {label}
     </button>
@@ -85,7 +85,10 @@ export function AnalyticsConsent({ locale, clarityId }: { locale: Locale; clarit
     <>
       {choice === "accepted" && (
         <>
-          <Script src="https://www.googletagmanager.com/gtag/js?id=G-GT5YK23462" strategy="afterInteractive" />
+          <Script
+            src="https://www.googletagmanager.com/gtag/js?id=G-GT5YK23462"
+            strategy="afterInteractive"
+          />
           <Script id="ga4" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GT5YK23462');`}
           </Script>
@@ -101,21 +104,23 @@ export function AnalyticsConsent({ locale, clarityId }: { locale: Locale; clarit
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
             <div className="max-w-2xl">
-              <h2 id="analytics-consent-heading" className="font-display text-xl text-ink">{t.heading}</h2>
+              <h2 id="analytics-consent-heading" className="font-display text-ink text-xl">
+                {t.heading}
+              </h2>
               <p className="text-ink-muted mt-2 text-sm leading-relaxed">{t.body}</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => save("rejected")}
-                className="border-hairline text-ink hover:bg-canvas focus-visible:outline-[var(--accent-signal)] min-h-11 cursor-pointer border px-4 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
+                className="border-hairline text-ink hover:bg-canvas min-h-11 cursor-pointer border px-4 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-signal)] active:scale-[0.97]"
               >
                 {t.reject}
               </button>
               <button
                 type="button"
                 onClick={() => save("accepted")}
-                className="bg-[var(--accent-signal)] text-canvas hover:opacity-90 focus-visible:outline-[var(--accent-signal)] min-h-11 cursor-pointer px-4 py-2 text-sm font-medium transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.97]"
+                className="text-canvas min-h-11 cursor-pointer bg-[var(--accent-signal)] px-4 py-2 text-sm font-medium transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-signal)] active:scale-[0.97]"
               >
                 {t.accept}
               </button>
