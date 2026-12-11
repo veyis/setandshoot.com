@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import { withSentryConfig } from "@sentry/nextjs";
+import { withSentryConfig } from "@sentry/nextjs/config";
 import { withPayload } from "@payloadcms/next/withPayload";
 
 const withNextIntl = createNextIntlPlugin("./src/lib/i18n/request.ts");
@@ -80,8 +80,10 @@ const config: NextConfig = {
 export default withSentryConfig(withPayload(withNextIntl(config)), {
   silent: true,
   tunnelRoute: "/monitoring",
-  // Keep the marketing LCP path lean — drop Sentry debug helpers from the client bundle.
-  disableLogger: true,
+  // Keep the marketing LCP path lean — drop Sentry debug helpers from both webpack & Turbopack bundles.
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
+  },
   sourcemaps: {
     deleteSourcemapsAfterUpload: true,
   },

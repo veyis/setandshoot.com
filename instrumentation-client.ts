@@ -7,7 +7,13 @@ Sentry.init({
   enabled: Boolean(process.env.NEXT_PUBLIC_SENTRY_DSN),
   // Marketing pages do not need continuous tracing; keep error capture only.
   tracesSampleRate: 0,
-  sendDefaultPii: false,
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpHeaders: false,
+    httpBodies: [],
+    urlQueryParams: false,
+  },
   replaysOnErrorSampleRate: 0,
   replaysSessionSampleRate: 0,
 });
