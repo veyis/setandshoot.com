@@ -4,6 +4,7 @@ import path from "node:path";
 import {
   LANDING_PHOTOS,
   HERO_IMAGE_FILES,
+  getAboutFallbackPhoto,
   getHeroPhotos,
   getHighlightPhotos,
   type LandingPhotoRole,
@@ -67,6 +68,15 @@ describe("landing photos — hero asset integrity", () => {
   it("loads cover first — the photo-of-the-year frame leads the rotator", () => {
     expect(getHeroPhotos("en")[0]?.id).toBe("cover");
     expect(getHeroPhotos("en")[0]?.src).toBe("/images/landing/hero-cover.jpg");
+  });
+
+  it("provides a dedicated 3:4 editorial about portrait on disk", () => {
+    const enPortrait = getAboutFallbackPhoto("en");
+    const dePortrait = getAboutFallbackPhoto("de");
+    expect(enPortrait.src).toBe("/images/landing/about-portrait.jpg");
+    expect(fs.existsSync(diskPath(enPortrait.src))).toBe(true);
+    expect(enPortrait.height).toBeGreaterThan(enPortrait.width);
+    expect(enPortrait.alt).not.toBe(dePortrait.alt);
   });
 });
 

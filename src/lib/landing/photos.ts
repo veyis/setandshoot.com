@@ -14,7 +14,7 @@ export const HERO_IMAGE_FILES = [
 
 /** Custom-generated landing frames under /images/landing. */
 export type LandingPhotoRole =
-  "cover" | "joust" | "spike" | "set" | "block" | "serve" | "dig" | "audience";
+  "cover" | "joust" | "spike" | "set" | "block" | "serve" | "dig" | "audience" | "portrait";
 
 export type LandingPhotoHeroMeta = {
   kicker: Record<Locale, string>;
@@ -49,7 +49,7 @@ export const LANDING_PHOTOS: LandingPhoto[] = [
     id: "cover",
     src: "/images/landing/hero-cover.jpg",
     ...FRAME,
-    objectPosition: "58% 40%",
+    objectPosition: "68% 32%",
     alt: {
       de: "Angriff im absoluten Peak — goldenes Randlicht, Cover-Moment des Jahres",
       en: "Attack at absolute peak — golden rim light, photo-of-the-year cover moment",
@@ -74,7 +74,7 @@ export const LANDING_PHOTOS: LandingPhoto[] = [
     id: "joust",
     src: "/images/landing/hero-joust.jpg",
     ...FRAME,
-    objectPosition: "52% 42%",
+    objectPosition: "65% 32%",
     alt: {
       de: "Netz-Duell — Angriff trifft Block in der Luft, Ball im letzten Millimeter",
       en: "Net joust — spike meets block mid-air, ball frozen between their hands",
@@ -99,7 +99,7 @@ export const LANDING_PHOTOS: LandingPhoto[] = [
     id: "spike",
     src: "/images/landing/hero-spike.jpg",
     ...FRAME,
-    objectPosition: "62% 40%",
+    objectPosition: "64% 25%",
     alt: {
       de: "Angreiferin schlägt am Netz — eingefrorener Peak-Moment, Hallenlicht von der Seite",
       en: "Outside hitter spiking at the net — frozen peak moment, sidelight from the arena",
@@ -124,7 +124,7 @@ export const LANDING_PHOTOS: LandingPhoto[] = [
     id: "set",
     src: "/images/landing/hero-set.jpg",
     ...FRAME,
-    objectPosition: "55% 38%",
+    objectPosition: "68% 22%",
     alt: {
       de: "Zuspielerin im Sprung — Ball an den Fingerspitzen, Cover-Moment",
       en: "Setter at full extension — ball on fingertips, magazine-cover moment",
@@ -149,7 +149,7 @@ export const LANDING_PHOTOS: LandingPhoto[] = [
     id: "block",
     src: "/images/landing/hero-block.jpg",
     ...FRAME,
-    objectPosition: "50% 38%",
+    objectPosition: "66% 26%",
     alt: {
       de: "Doppelblock am Netz — Froschperspektive, blaues Hallenlicht von oben",
       en: "Double block at the net — low angle, cool overhead arena light",
@@ -174,9 +174,9 @@ export const LANDING_PHOTOS: LandingPhoto[] = [
     id: "serve",
     src: "/images/landing/hero-serve.jpg",
     ...FRAME,
-    objectPosition: "58% 45%",
+    objectPosition: "72% 28%",
     alt: {
-      de: "Sprungaufschlag — volle Streckung, langer Schatten auf dem Parkett",
+      de: "Sprungaufschlag — volle Streckung, langer Schatten auf dem Spielfeld",
       en: "Jump serve — full extension, long shadow across the court floor",
     },
     isHighlight: true,
@@ -199,10 +199,10 @@ export const LANDING_PHOTOS: LandingPhoto[] = [
     id: "dig",
     src: "/images/landing/hero-dig.jpg",
     ...FRAME,
-    objectPosition: "52% 55%",
+    objectPosition: "54% 42%",
     alt: {
-      de: "Hechtverteidigung über dem Parkett — Bodenperspektive, Ball im letzten Moment",
-      en: "Floor dig — courtside worm's-eye view, ball inches from the wood",
+      de: "Hechtverteidigung über dem Spielfeld — Bodenperspektive, Ball im letzten Moment",
+      en: "Floor dig — courtside worm's-eye view, ball inches from the court",
     },
     isHighlight: true,
     hero: {
@@ -224,20 +224,20 @@ export const LANDING_PHOTOS: LandingPhoto[] = [
     id: "audience",
     src: "/images/landing/hero-audience.jpg",
     ...FRAME,
-    objectPosition: "55% 45%",
+    objectPosition: "66% 24%",
     alt: {
-      de: "Zuschauer in der Halle — angespannte Erwartung, blaues Hallenlicht",
-      en: "Arena crowd — tense anticipation under cool blue stadium light",
+      de: "Matchball-Jubel auf dem Feld — pure Emotion vor abgedunkelter Arena",
+      en: "Match-point roar on court — raw triumph in front of a darkened arena",
     },
     isHighlight: true,
     hero: {
       kicker: {
-        en: "Crowd · edge of their seats",
-        de: "Publikum · gespannte Erwartung",
+        en: "Match point · raw triumph",
+        de: "Matchball · pure Emotion",
       },
       cameraSpec: {
-        en: "Canon R5 · 85 f/1.4 · 1/500 s",
-        de: "Canon R5 · 85 f/1.4 · 1/500 s",
+        en: "Canon R5 · 70–200 f/2.8 · 1/2000 s",
+        de: "Canon R5 · 70–200 f/2.8 · 1/2000 s",
       },
       location: {
         en: "Stuttgart, 2026",
@@ -296,9 +296,40 @@ export function getBookingBackgroundPhoto(locale: Locale): ResolvedLandingPhoto 
   return spike;
 }
 
-/** Editorial crop for the about teaser when no CMS portrait exists. */
+/** Dedicated 3:4 editorial courtside portrait for the about teaser when no CMS portrait exists. */
+const ABOUT_PORTRAIT: LandingPhoto = {
+  id: "portrait",
+  src: "/images/landing/about-portrait.jpg",
+  width: 1024,
+  height: 1365,
+  objectPosition: "50% 30%",
+  alt: {
+    de: "Belin Akguel am Spielfeldrand mit Canon R5 und RF 70–200 mm f/2.8 in einer Volleyballhalle",
+    en: "Belin Akguel courtside with Canon R5 and RF 70–200mm f/2.8 in an indoor volleyball arena",
+  },
+  isHighlight: false,
+  hero: {
+    kicker: {
+      en: "Courtside · Bremen",
+      de: "Am Spielfeldrand · Bremen",
+    },
+    cameraSpec: {
+      en: "Canon R5 · RF 70–200 f/2.8",
+      de: "Canon R5 · RF 70–200 f/2.8",
+    },
+    location: {
+      en: "Bremen, 2026",
+      de: "Bremen, 2026",
+    },
+  },
+};
+
+/** Editorial portrait for the about teaser when no CMS portrait exists. */
 export function getAboutFallbackPhoto(locale: Locale): ResolvedLandingPhoto {
-  const serve = getLandingPhotos(locale).find((p) => p.id === "serve");
-  if (!serve) throw new Error("landing: serve photo missing");
-  return { ...serve, objectPosition: "58% 30%" };
+  const { alt, hero: _hero, ...rest } = ABOUT_PORTRAIT;
+  return {
+    ...rest,
+    alt: pick(alt, locale),
+    ...resolveHeroStrings(ABOUT_PORTRAIT, locale),
+  };
 }
