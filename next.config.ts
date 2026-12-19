@@ -4,11 +4,19 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 import { withPayload } from "@payloadcms/next/withPayload";
 
 const withNextIntl = createNextIntlPlugin("./src/lib/i18n/request.ts");
+const isDev = process.env.NODE_ENV === "development";
 
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   typedRoutes: true,
+  allowedDevOrigins: [
+    "127.0.0.1",
+    "10.*.*.*",
+    "192.168.*.*",
+    "172.*.*.*",
+    "*.local",
+  ],
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 90],
@@ -46,10 +54,14 @@ const config: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          {
-            key: "Strict-Transport-Security",
-            value: "max-age=63072000; includeSubDomains",
-          },
+          ...(!isDev
+            ? [
+                {
+                  key: "Strict-Transport-Security",
+                  value: "max-age=63072000; includeSubDomains",
+                },
+              ]
+            : []),
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
@@ -58,17 +70,17 @@ const config: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://c.bing.com https://va.vercel-scripts.com",
+              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://c.bing.com https://va.vercel-scripts.com`,
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com data:",
               "img-src 'self' data: blob: https://*.setandshoot.com https://*.r2.dev https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms https://c.bing.com",
-              "connect-src 'self' https://*.setandshoot.com https://*.r2.dev https://*.neon.tech https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+              `connect-src 'self'${isDev ? " ws: http:" : ""} https://*.setandshoot.com https://*.r2.dev https://*.neon.tech https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com https://vitals.vercel-insights.com https://va.vercel-scripts.com`,
               "frame-src 'self'",
               "frame-ancestors 'self'",
               "object-src 'none'",
               "base-uri 'self'",
               "form-action 'self'",
-              "upgrade-insecure-requests",
+              ...(!isDev ? ["upgrade-insecure-requests"] : []),
             ].join("; "),
           },
         ],
