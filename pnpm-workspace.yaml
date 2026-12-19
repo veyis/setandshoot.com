@@ -77,3 +77,4 @@ minimumReleaseAgeExclude:
   - "@sentry/server-utils@11.27.0"
   - "@sentry/vercel-edge@11.27.0"
   - jsdom@31.2.0
+  - checkly@10.14.0
